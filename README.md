@@ -1,0 +1,2 @@
+# klencod-kotlin-HASHEM_SPSS_PRO_ULTIMATE_KLENCOD_BUILD_FIXED
+Project created by KLENCOD IDE
