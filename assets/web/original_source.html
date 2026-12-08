@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#101827">
+<title>HASHEM SPSS PRO</title>
+<style>
+:root{--bg:#101827;--panel:#182437;--panel2:#202f45;--line:#34465e;--text:#edf3fb;--muted:#a9b8ca;--accent:#42a5f5;--green:#36c98f;--red:#ff6878;--yellow:#f4c45e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Tahoma,sans-serif;font-size:14px}
+header{padding:14px 16px;background:#0b1320;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:10px}.brand h1{font-size:20px;margin:0;color:#76c2ff}.brand small{color:var(--muted)}
+nav{display:flex;gap:6px;overflow:auto;padding:10px;background:#111c2c;position:sticky;top:59px;z-index:4}
+button,.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:9px 12px;border-radius:8px;font-weight:600;cursor:pointer;white-space:nowrap}
+button.primary{background:#1769aa;border-color:#278bd5}button.good{background:#126b50;border-color:#219a70}button.danger{background:#742d3a;border-color:#a84758}
+button:active{transform:scale(.98)}button:disabled{opacity:.4}
+main{padding:12px;max-width:1400px;margin:auto}.toolbar{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px}
+.panel h2{font-size:16px;margin:0 0 12px;color:#8bcaff}.muted{color:var(--muted)}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input,select,textarea{background:#0e1928;color:var(--text);border:1px solid var(--line);border-radius:7px;padding:9px;min-width:0;max-width:100%}
+input[type=text],input[type=number]{width:100%}label{display:block;color:var(--muted);font-size:12px;margin:7px 0 4px}
+.tablewrap{overflow:auto;max-height:58vh;border:1px solid var(--line);border-radius:8px;direction:ltr}
+table{border-collapse:collapse;min-width:100%;width:max-content;background:#f8fafc;color:#172033;direction:ltr}
+th,td{border:1px solid #cbd5e1;padding:0;text-align:center;min-width:105px;height:38px}
+th{background:#dce8f4;color:#15263b;position:sticky;top:0;z-index:1}
+td input{width:100%;height:36px;border:0;border-radius:0;background:#fff;color:#142033;padding:6px;text-align:center}
+td input:focus{outline:2px solid #2794e8;outline-offset:-2px}
+.tabs{display:flex;gap:6px;margin:8px 0}.tab{flex:1}.tab.active{background:#1769aa;border-color:#57b5ff}
+.hidden{display:none!important}.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px}
+.stat{background:#0f1b2b;border:1px solid var(--line);padding:10px;border-radius:9px}.stat b{display:block;color:#7fc6ff;font-size:18px;margin-top:5px}
+pre,.output{white-space:pre-wrap;overflow-wrap:anywhere;background:#0c1522;border:1px solid var(--line);padding:12px;border-radius:8px;direction:ltr;text-align:left;color:#dcecff}
+.notice{padding:10px;border-radius:8px;background:#19334b;color:#cdeaff;margin:8px 0}.warn{background:#49391b;color:#ffe3a0}
+select{width:100%}.field{min-width:130px;flex:1}.footer{color:var(--muted);text-align:center;font-size:11px;padding:20px}
+canvas{width:100%;max-height:330px;background:#fff;border-radius:8px}
+@media(min-width:800px){main{padding:20px}.tablewrap{max-height:65vh}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div><h1>HASHEM SPSS PRO</h1><small>Statistical Analysis Workspace</small></div><span>● <small>LOCAL MODE</small></span></div></header>
+<nav id="mainnav">
+<button class="active" data-page="data">Data View</button><button data-page="variables">Variable View</button><button data-page="analyze">Analyze</button><button data-page="graphs">Graphs</button><button data-page="output">Output</button><button data-page="help">Help</button>
+</nav>
+<main>
+<section id="page-data">
+<div class="panel"><h2>Data Editor / محرر البيانات</h2><div class="toolbar">
+<button class="primary" id="addRow">+ صف جديد</button><button class="primary" id="addCol">+ متغير جديد</button>
+<button id="importBtn">استيراد CSV</button><button id="exportBtn">تصدير CSV</button><button id="sampleBtn">بيانات تجريبية</button><button id="saveProject" class="good">حفظ المشروع</button><button id="openProject">فتح مشروع</button><button class="danger" id="clearBtn">مسح البيانات</button><input type="file" id="projectInput" accept=".json,application/json" hidden>
+<input type="file" id="fileInput" accept=".csv,text/csv" hidden>
+</div><div class="notice">اضغط داخل أي خلية لتعديلها. يتم حفظ التغييرات تلقائياً على ذاكرة المتصفح في هذا الهاتف، ويمكنك أيضاً تنزيل نسخة احتياطية للمشروع.</div>
+<div class="tablewrap"><table id="dataTable"></table></div><p class="muted" id="dataInfo"></p><p class="muted" id="saveStatus">الحفظ المحلي جاهز.</p></div>
+</section>
+<section id="page-variables" class="hidden">
+<div class="panel"><h2>Variable View / تعريف المتغيرات</h2><p class="muted">غيّر اسم المتغير ونوعه وتسميته. الأسماء يجب أن تكون فريدة وبدون مسافات.</p>
+<div class="tablewrap"><table id="varTable"></table></div><div class="toolbar" style="margin-top:10px"><button class="good" id="applyVars">تطبيق التعديلات</button></div></div>
+</section>
+<section id="page-analyze" class="hidden">
+<div class="panel"><h2>Analyze / التحليل الإحصائي</h2>
+<div class="grid2">
+<div class="field"><label>نوع التحليل</label><select id="analysisType"><option value="desc">Descriptive Statistics</option><option value="freq">Frequencies</option><option value="corr">Correlation (Pearson)</option><option value="reg">Linear Regression</option><option value="ttest">Independent Samples T-Test</option><option value="anova">One-Way ANOVA</option><option value="crosstab">Crosstabs</option><option value="chisq">Chi-Square Goodness of Fit</option></select></div>
+<div class="field"><label>المتغير الأول / Y</label><select id="varA"></select></div>
+<div class="field"><label>المتغير الثاني / X أو المجموعة</label><select id="varB"></select></div>
+</div>
+<div class="toolbar" style="margin-top:12px"><button class="primary" id="runAnalysis">تشغيل التحليل</button><button id="clearOutput">مسح النتائج</button></div>
+<div id="analysisHint" class="notice">اختر نوع التحليل والمتغيرات ثم اضغط تشغيل التحليل.</div></div>
+</section>
+<section id="page-graphs" class="hidden">
+<div class="panel"><h2>Graphs / الرسوم البيانية</h2><div class="grid2"><div><label>نوع الرسم</label><select id="chartType"><option value="bar">Bar Chart - أعمدة</option><option value="hist">Histogram - مدرج تكراري</option><option value="line">Line Chart - خطي</option></select></div><div><label>المتغير</label><select id="chartVar"></select></div></div><button class="primary" id="drawChart" style="margin-top:12px">إنشاء الرسم</button><p class="muted">الرسوم الحالية تمثيل وصفي أساسي للبيانات.</p><canvas id="chart" width="900" height="420"></canvas></div>
+</section>
+<section id="page-output" class="hidden"><div class="panel"><h2>Output Viewer / نافذة النتائج</h2><div class="toolbar"><button id="printBtn">طباعة النتائج</button><button id="downloadReport">تنزيل تقرير TXT</button><button class="danger" id="clearOutput2">مسح النتائج</button></div><div id="output" class="output">HASHEM SPSS PRO\nOutput Viewer ready.\nنتائج التحليلات ستظهر هنا.</div></div></section>
+<section id="page-help" class="hidden"><div class="panel"><h2>دليل الاستخدام</h2>
+<p>1. افتح Data View وأدخل البيانات، أو حمّل ملف CSV.</p><p>2. من Variable View عرّف المتغيرات الرقمية أو النصية.</p><p>3. افتح Analyze واختر التحليل والمتغيرات المطلوبة.</p><p>4. راجع النتائج في Output، وأنشئ الرسوم من Graphs.</p><p>5. يحفظ التطبيق تلقائياً على نفس المتصفح/الجهاز. استخدم «حفظ المشروع» لتنزيل نسخة JSON احتياطية، و«فتح مشروع» لاستعادتها.</p>
+<div class="notice warn">هذه نسخة أولية مستقلة وليست بديلاً مكافئاً لكل وظائف IBM SPSS. بعض الاختبارات المتقدمة تعرض تنبيهاً بدلاً من إعطاء نتائج غير موثوقة.</div>
+<p class="muted">الملفات المدعومة حالياً: CSV بترميز UTF-8. لا يتوفر حالياً فتح ملفات SPSS بصيغة SAV أو جميع إجراءات SPSS المتخصصة. الحفظ التلقائي محلي على نفس التطبيق والمتصفح؛ لا تحذف بيانات التطبيق أو المتصفح قبل تنزيل نسخة احتياطية.</p></div></section>
+<div class="footer">HASHEM SPSS PRO · HTML / CSS / JAVASCRIPT · Offline-ready after installation</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let vars=[{name:'var1',type:'NUMERIC',label:'المتغير الأول'},{name:'var2',type:'NUMERIC',label:'المتغير الثاني'},{name:'group',type:'STRING',label:'المجموعة'}];
+let rows=[];
+let report='HASHEM SPSS PRO\\nOutput Viewer ready.\\n';
+const STORAGE_KEY='hashem_spss_pro_project_v2';
+let saveTimer=null;
+function projectObject(){return {app:'HASHEM SPSS PRO',version:2,savedAt:new Date().toISOString(),variables:vars,rows:rows,report:report};}
+function persistNow(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(projectObject()));setSaveStatus('تم الحفظ محلياً ✓');}catch(e){setSaveStatus('تعذر الحفظ: مساحة التخزين ممتلئة');}}
+function scheduleSave(){setSaveStatus('جارٍ حفظ التغييرات…');clearTimeout(saveTimer);saveTimer=setTimeout(persistNow,250);}
+function setSaveStatus(s){let el=$('saveStatus');if(el)el.textContent=s;}
+function restoreProject(){try{let raw=localStorage.getItem(STORAGE_KEY);if(!raw)return false;let p=JSON.parse(raw);if(!p||!Array.isArray(p.variables)||!Array.isArray(p.rows))return false;vars=p.variables;rows=p.rows;report=p.report||report;$('output').textContent=report;return true;}catch(e){return false;}}
+function saveProjectFile(){let blob=new Blob([JSON.stringify(projectObject(),null,2)],{type:'application/json'});download(blob,'HASHEM_SPSS_PRO_project.json');setSaveStatus('تم تنزيل نسخة المشروع ✓');}
+function openProjectFile(file){let reader=new FileReader();reader.onload=()=>{try{let p=JSON.parse(reader.result);if(!p||!Array.isArray(p.variables)||!Array.isArray(p.rows)||!p.variables.length)throw new Error('Invalid project');vars=p.variables;rows=p.rows.map(r=>vars.map((v,i)=>r[i]??''));report=p.report||'HASHEM SPSS PRO\\nProject loaded.\\n';$('output').textContent=report;renderAll();persistNow();log('تم فتح المشروع واستعادة البيانات بنجاح.');}catch(e){alert('ملف المشروع غير صالح أو تالف.');}};reader.readAsText(file,'UTF-8');}
+
+function seed(){rows=[ [10,12,'A'],[12,15,'A'],[14,13,'A'],[16,19,'B'],[18,20,'B'],[20,22,'B'],[22,24,'C'],[24,26,'C'],[26,29,'C'],[28,30,'C'] ];vars=[{name:'score',type:'NUMERIC',label:'الدرجة'},{name:'hours',type:'NUMERIC',label:'ساعات الدراسة'},{name:'group',type:'STRING',label:'المجموعة'}];renderAll();log('تم تحميل مجموعة البيانات التجريبية: 10 حالات و3 متغيرات.');}
+function renderData(){let t=$('dataTable');t.innerHTML='';let h=document.createElement('tr');h.innerHTML='<th>Case</th>'+vars.map(v=>`<th>${esc(v.name)}</th>`).join('');t.append(h);rows.forEach((r,i)=>{let tr=document.createElement('tr');tr.innerHTML=`<th>${i+1}</th>`+vars.map((v,j)=>`<td><input aria-label="${esc(v.name)} row ${i+1}" data-r="${i}" data-c="${j}" value="${esc(r[j]??'')}"></td>`).join('');t.append(tr)});t.querySelectorAll('input').forEach(inp=>inp.addEventListener('change',e=>{let r=+e.target.dataset.r,c=+e.target.dataset.c;rows[r][c]=e.target.value;}));$('dataInfo').textContent=`Cases: ${rows.length} | Variables: ${vars.length}`;}
+function renderVars(){let t=$('varTable');t.innerHTML='<tr><th>Name</th><th>Type</th><th>Label</th></tr>';vars.forEach((v,i)=>{let tr=document.createElement('tr');tr.innerHTML=`<td><input data-i="${i}" data-k="name" value="${esc(v.name)}"></td><td><select data-i="${i}" data-k="type"><option ${v.type==='NUMERIC'?'selected':''}>NUMERIC</option><option ${v.type==='STRING'?'selected':''}>STRING</option></select></td><td><input data-i="${i}" data-k="label" value="${esc(v.label||'')}"></td>`;t.append(tr)});}
+function updateSelectors(){['varA','varB','chartVar'].forEach(id=>{let s=$(id),old=s.value;s.innerHTML=vars.map((v,i)=>`<option value="${i}">${esc(v.name)} — ${esc(v.label||'')}</option>`).join('');if(old!==''&&vars[+old])s.value=old;});}
+function renderAll(){renderData();renderVars();updateSelectors();}
+function esc(x){return String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function log(s){report+='\\n'+s+'\\n'+'─'.repeat(45)+'\\n';$('output').textContent=report;}
+function nums(col){return rows.map(r=>Number(r[col])).filter((n,i)=>rows[i][col]!==''&&Number.isFinite(n));}
+function mean(a){return a.length?a.reduce((x,y)=>x+y,0)/a.length:NaN}
+function variance(a){let m=mean(a);return a.length>1?a.reduce((s,x)=>s+(x-m)**2,0)/(a.length-1):NaN}
+function sd(a){return Math.sqrt(variance(a))}
+function median(a){let b=[...a].sort((x,y)=>x-y),n=b.length;return n? n%2?b[(n-1)/2]:(b[n/2-1]+b[n/2])/2:NaN}
+function mode(a){let m=new Map();a.forEach(x=>m.set(x,(m.get(x)||0)+1));let max=Math.max(0,...m.values());return [...m].filter(x=>x[1]===max).map(x=>x[0]).join(', ')||'—'}
+function pearson(x,y){let n=Math.min(x.length,y.length),mx=mean(x.slice(0,n)),my=mean(y.slice(0,n)),num=0,dx=0,dy=0;for(let i=0;i<n;i++){num+=(x[i]-mx)*(y[i]-my);dx+=(x[i]-mx)**2;dy+=(y[i]-my)**2}return dx&&dy?num/Math.sqrt(dx*dy):NaN}
+function run(){if(!rows.length||!vars.length){alert('أدخل بيانات أولاً');return}let type=$('analysisType').value,a=+$('varA').value,b=+$('varB').value,va=vars[a],vb=vars[b],out='';
+if(type==='desc'||type==='freq'){let x=nums(a);if(!x.length){alert('المتغير الأول لا يحتوي قيماً رقمية صالحة');return}out=`DESCRIPTIVE STATISTICS\\nVariable: ${va.name}\\nN = ${x.length}\\nMissing = ${rows.length-x.length}\\nMean = ${mean(x).toFixed(4)}\\nMedian = ${median(x).toFixed(4)}\\nMode = ${mode(x)}\\nStd. Deviation = ${sd(x).toFixed(4)}\\nVariance = ${variance(x).toFixed(4)}\\nMinimum = ${Math.min(...x)}\\nMaximum = ${Math.max(...x)}\\nRange = ${Math.max(...x)-Math.min(...x)}`;if(type==='freq'){let f={};x.forEach(z=>f[z]=(f[z]||0)+1);out+='\\n\\nFREQUENCY TABLE\\nValue | Frequency | Percent\\n'+Object.keys(f).sort((x,y)=>x-y).map(k=>`${k} | ${f[k]} | ${(100*f[k]/x.length).toFixed(2)}%`).join('\\n')}}
+else if(type==='corr'){let x=[],y=[];rows.forEach(r=>{let p=Number(r[a]),q=Number(r[b]);if(r[a]!==''&&r[b]!==''&&Number.isFinite(p)&&Number.isFinite(q)){x.push(p);y.push(q)}});out=`PEARSON CORRELATION\\nVariables: ${va.name} and ${vb.name}\\nN = ${x.length}\\nPearson r = ${pearson(x,y).toFixed(5)}\\nInterpretation: coefficient ranges from -1 to +1. This result does not establish causation.`}
+else if(type==='reg'){let x=[],y=[];rows.forEach(r=>{let p=Number(r[b]),q=Number(r[a]);if(r[a]!==''&&r[b]!==''&&Number.isFinite(p)&&Number.isFinite(q)){x.push(p);y.push(q)}});let r=pearson(x,y),sx=sd(x),sy=sd(y),slope=r*sy/sx,inter=mean(y)-slope*mean(x);out=`SIMPLE LINEAR REGRESSION\\nDependent Y: ${va.name}\\nPredictor X: ${vb.name}\\nN = ${x.length}\\nPearson r = ${r}\\nR Square = ${r*r}\\nSlope B = ${slope}\\nConstant = ${inter}\\nEquation: Y = ${inter.toFixed(4)} + (${slope.toFixed(4)} * X)\\nNote: inferential significance tests and confidence intervals are not included in this build.`}
+else if(type==='ttest'||type==='anova'||type==='crosstab'||type==='chisq'){out=`${$('analysisType').selectedOptions[0].text}\\n\\nThis procedure is not implemented in this build.\\nTo avoid presenting misleading statistical results, no test statistic or p-value has been fabricated.\\n\\nAvailable now: Descriptives, Frequencies, Pearson Correlation, Simple Linear Regression.`}
+log(out);$('analysisHint').textContent='تم تنفيذ التحليل أو عرض حالة توفره في نافذة Output.';document.querySelector('[data-page="output"]').click();}
+function csvParse(text){let lines=text.replace(/^\\uFEFF/,'').split(/\\r?\\n/).filter(x=>x.trim());let parseLine=line=>{let a=[],cur='',q=false;for(let i=0;i<line.length;i++){let c=line[i];if(c==='"'&&line[i+1]==='"'&&q){cur+='"';i++}else if(c==='"')q=!q;else if(c===','&&!q){a.push(cur);cur=''}else cur+=c}a.push(cur);return a};let data=lines.map(parseLine);return data}
+function importCSV(file){let reader=new FileReader();reader.onload=()=>{let d=csvParse(reader.result);if(!d.length)return;let headers=d.shift();vars=headers.map((h,i)=>({name:(h.trim().replace(/[^\\w\\u0600-\\u06FF]/g,'_')||'v'+(i+1)),type:'NUMERIC',label:h.trim()}));rows=d.map(r=>vars.map((v,i)=>r[i]??''));vars.forEach((v,j)=>{if(rows.some(r=>r[j]!==''&&!Number.isFinite(Number(r[j]))))v.type='STRING'});renderAll();log(`CSV imported: ${rows.length} cases, ${vars.length} variables.`)};reader.readAsText(file,'UTF-8')}
+function exportCSV(){let csv=[vars.map(v=>v.name),...rows].map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(',')).join('\\r\\n');download(new Blob(['\\uFEFF'+csv],{type:'text/csv;charset=utf-8'}),'hashem_spss_data.csv')}
+function download(blob,name){let a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+$('mainnav').addEventListener('click',e=>{let b=e.target.closest('button[data-page]');if(!b)return;document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));$('page-'+b.dataset.page).classList.remove('hidden');document.querySelectorAll('#mainnav button').forEach(x=>x.classList.toggle('active',x===b));});
+$('addRow').onclick=()=>{rows.push(vars.map(v=>''));renderData()};
+$('addCol').onclick=()=>{let name='var'+(vars.length+1);vars.push({name,type:'NUMERIC',label:''});rows.forEach(r=>r.push(''));renderAll()};
+$('sampleBtn').onclick=seed;$('clearBtn').onclick=()=>{if(confirm('هل تريد مسح كل البيانات؟')){rows=[];renderData()}};
+$('importBtn').onclick=()=>$('fileInput').click();$('fileInput').onchange=e=>{if(e.target.files[0])importCSV(e.target.files[0]);e.target.value=''};
+$('exportBtn').onclick=exportCSV;
+$('applyVars').onclick=()=>{let edits=[...$('varTable').querySelectorAll('[data-i]')];edits.forEach(el=>vars[+el.dataset.i][el.dataset.k]=el.value);let names=vars.map(v=>v.name);if(new Set(names).size!==names.length||names.some(n=>!n.trim())){alert('أسماء المتغيرات يجب أن تكون غير فارغة وفريدة.');return}renderAll();log('Variable definitions updated.')};
+$('runAnalysis').onclick=run;$('clearOutput').onclick=$('clearOutput2').onclick=()=>{report='HASHEM SPSS PRO\\nOutput Viewer cleared.\\n';$('output').textContent=report};
+$('printBtn').onclick=()=>window.print();$('downloadReport').onclick=()=>download(new Blob([report],{type:'text/plain;charset=utf-8'}),'hashem_spss_output.txt');
+function chart(){let c=$('chart'),ctx=c.getContext('2d'),j=+$('chartVar').value,type=$('chartType').value,x=rows.map(r=>r[j]).filter(v=>v!==''),values=x.map(Number).filter(Number.isFinite);ctx.clearRect(0,0,c.width,c.height);ctx.fillStyle='#172033';ctx.font='20px Arial';ctx.fillText(vars[j]?.name||'Chart',25,30);if(!values.length){ctx.fillText('No numeric data',25,70);return}let counts=[],labels=[];if(type==='hist'){let min=Math.min(...values),max=Math.max(...values),k= Math.min(10,Math.max(3,Math.ceil(Math.sqrt(values.length)))),w=(max-min||1)/k;counts=Array(k).fill(0);labels=counts.map((_,i)=>(min+i*w).toFixed(1));values.forEach(v=>counts[Math.min(k-1,Math.floor((v-min)/(w||1)))]++)}else{let map={};values.forEach(v=>map[v]=(map[v]||0)+1);labels=Object.keys(map).sort((a,b)=>+a-+b);counts=labels.map(k=>map[k])}let max=Math.max(...counts),plotW=820,plotH=300,base=365;ctx.strokeStyle='#334';ctx.beginPath();ctx.moveTo(50,55);ctx.lineTo(50,base);ctx.lineTo(875,base);ctx.stroke();let slot=plotW/counts.length;counts.forEach((v,i)=>{let h=v/max*plotH,xp=60+i*slot;ctx.fillStyle='#2186c9';if(type==='line'&&i){let prev=counts[i-1]/max*plotH;ctx.strokeStyle='#2186c9';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(60+(i-1)*slot+slot/2,base-prev);ctx.lineTo(xp+slot/2,base-h);ctx.stroke()}ctx.fillRect(xp+3,base-h,Math.max(4,slot-7),h);ctx.fillStyle='#172033';ctx.font='12px Arial';ctx.fillText(String(labels[i]).slice(0,8),xp+2,base+18)});}
+$('drawChart').onclick=chart;
+$('saveProject').onclick=saveProjectFile;
+$('openProject').onclick=()=>$('projectInput').click();
+$('projectInput').onchange=e=>{if(e.target.files[0])openProjectFile(e.target.files[0]);e.target.value='';};
+$('dataTable').addEventListener('change',scheduleSave);
+$('varTable').addEventListener('change',scheduleSave);
+const originalRenderAll=renderAll;
+renderAll=function(){originalRenderAll();scheduleSave();};
+const originalLog=log;
+log=function(s){originalLog(s);scheduleSave();};
+const hadSaved=restoreProject();
+if(hadSaved){renderAll();setSaveStatus('تم استعادة آخر مشروع محفوظ ✓');}
+else {seed();setSaveStatus('لا يوجد مشروع سابق؛ ابدأ بإدخال البيانات.');}
+
+</script>
+</body></html>
